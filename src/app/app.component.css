@@ -1,0 +1,83 @@
+/* Global dark theme */
+body, html {
+  background-color: #000 !important;
+  color: #fff !important;
+  margin: 0;
+  padding: 0;
+  font-family: 'Amazon Ember', sans-serif;
+}
+
+/* Navbar styles */
+.epic-navbar {
+  background-color: #000 !important;
+  border-bottom: 1px solid #222;
+  color: #fff;
+}
+
+.epic-navbar .brand-link img {
+  filter: brightness(1.1);
+}
+
+.epic-search input.form-control {
+  background-color: #111 !important;
+  color: #fff !important;
+  border: 1px solid #333 !important;
+}
+
+.btn-search {
+  background-color: #222 !important;
+  color: #fff !important;
+  border: 1px solid #333 !important;
+}
+
+.btn-search:hover {
+  background-color: #333 !important;
+}
+
+/* Login button */
+.btn-login {
+  background-color: #1a1a1a;
+  color: #fff;
+  border: 1px solid #444;
+  padding: 6px 16px;
+}
+
+.btn-login:hover {
+  background-color: #333;
+}
+
+/* Cart styles */
+.cart-link {
+  color: #fff !important;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.cart-count {
+  background-color: #ff3b3b;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  margin-left: 4px;
+}
+
+/* Footer styles */
+.epic-footer {
+  background-color: #000 !important;
+  color: #666;
+  text-align: center;
+  padding: 20px 0;
+  border-top: 1px solid #222;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.logo-img {
+  max-width: 100%;
+  width: 90px;
+  height: auto;
+}

@@ -1,0 +1,42 @@
+<nav class="navbar epic-navbar row align-items-center px-4 py-3">
+  <div class="col-12 col-md-3 d-flex align-items-center">
+    <a [routerLink]="'/'" class="brand-link">
+      <img width="50" src="/assets/images/logos.png" alt="Joe's Games Logo" />
+    </a>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3 mt-md-0">
+    <div class="input-group epic-search">
+      <input
+        type="text"
+        id="search_field"
+        class="form-control"
+        placeholder="Search products..."
+        [(ngModel)]="searchText"
+        (input)="clearSearch()"
+        (keydown.enter)="searchEnter()"
+      />
+      <div class="input-group-append">
+        <button (click)="search()" id="search_btn" class="btn btn-search">
+          <i class="fa fa-search" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-3 mt-3 mt-md-0 text-md-right text-center epic-user-actions">
+    <button class="btn btn-login">Login</button>
+    <a [routerLink]="'/cart'" class="cart-link ml-md-3 ml-0 mt-2 mt-md-0 d-inline-block">
+      <span id="cart">Cart</span>
+      <span id="cart_count" class="cart-count">{{ cartCount }}</span>
+    </a>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
+
+<footer class="epic-footer">
+  <p class="footer-text">
+    Joe's Games - 2024-2025, All Rights Reserved
+  </p>
+</footer>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart</title>
+
+  <!-- Bootstrap & Font Awesome -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"/>
+  <link href="https://fonts.cdnfonts.com/css/amazon-ember" rel="stylesheet"/>
+
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: #ffffff;
+      font-family: 'Amazon Ember', sans-serif;
+    }
+
+    h2, h3, h4, p, a, span {
+      color: #ffffff;
+    }
+
+    .cart-item {
+      background-color: #1a1a1a;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cart-item:hover {
+      transform: scale(1.01);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+
+    .btn {
+      transition: all 0.3s ease;
+      border-radius: 30px;
+    }
+
+    .btn-primary {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #e6e6e6 !important;
+      color: #000000 !important;
+    }
+
+    .btn-danger {
+      background-color: #ff4d4d;
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background-color: #e60000;
+    }
+
+    .order-summary-values {
+      font-weight: bold;
+    }
+
+    #order_summary {
+      background-color: #1a1a1a;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .form-control.count {
+      width: 60px;
+      background-color: #262626;
+      color: white;
+      border: 1px solid #444;
+      text-align: center;
+    }
+
+    #checkout_btn {
+      font-weight: bold;
+      border-radius: 30px;
+    }
+
+    a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #cccccc;
+      text-decoration: underline;
+    }
+
+    hr {
+      border-top: 1px solid #444;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container container-fluid">
+    @if(cartItems.length > 0) {
+      <h2 class="mt-5">Your Cart: <b>{{cartCount}}</b></h2>
+    }
+    <div class="row d-flex justify-content-between">
+      <div class="col-12 col-lg-8">
+        <hr />
+        @if(cartItems.length > 0) {
+          <div *ngFor="let item of cartItems" class="cart-item">
+            <div class="row">
+              <div class="col-4 col-lg-3">
+                <img src="{{'assets'+item.product.images[0].image}}" alt="Game" height="90" width="115" class="img-fluid rounded">
+              </div>
+
+              <div class="col-5 col-lg-3 d-flex align-items-center">
+                <a routerLink="/product/{{item.product.id}}" class="font-weight-bold">{{item.product.name}}</a>
+              </div>
+
+              <div class="col-4 col-lg-2 mt-4 mt-lg-0 d-flex align-items-center">
+                <p id="card_item_price">₹{{item.product.price}}</p>
+              </div>
+
+
+
+              <div class="col-4 col-lg-1 mt-4 mt-lg-0 d-flex align-items-center justify-content-end">
+                <i id="delete_cart_item" (click)="deleteItem(item.product._id)" class="fa fa-trash btn btn-danger"></i>
+              </div>
+            </div>
+          </div>
+        }
+        @else {
+          <h3 class="mt-5">Your Cart is Empty</h3>
+        }
+        <hr />
+      </div>
+
+      @if(cartItems.length > 0) {
+        <div class="col-12 col-lg-3 my-4">
+          <div id="order_summary">
+            <h4>Order Summary</h4>
+            <hr />
+            <p>Subtotal: <span class="order-summary-values">{{subTotal}} (Units)</span></p>
+            <p>Est. total: <span class="order-summary-values">₹{{estTotal}}</span></p>
+            <hr />
+            <button id="checkout_btn" class="btn btn-primary btn-block" (click)="orderComplete()">Check out</button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</body>
+</html>

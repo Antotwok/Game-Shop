@@ -1,0 +1,132 @@
+/* src/styles.css */
+
+html, body {
+  background-color: #000000 !important; /* pitch black */
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* Make View Details button white */
+.btn-view {
+  background-color: #ffffff;
+  color: #000000;
+  border: none;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-view:hover {
+  background-color: #e2e2e2;
+  transform: scale(1.05);
+}
+
+/* Remove rating bar background */
+.rating-outer {
+  display: none; /* fully removed since we only use stars now */
+}
+
+/* Optional: Improve star spacing */
+.fa {
+  margin-right: 2px;
+  font-size: 1rem;
+}
+
+.product-detail-container {
+  background-color: #0d0d0d;
+  padding: 2rem;
+  border-radius: 12px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.product-img {
+  border: 2px solid #2a2a2a;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.rating-outer {
+  position: relative;
+  display: inline-block;
+  height: 20px;
+  width: 100px;
+  background-color: #000000;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.rating-inner {
+  background-color: rgb(0, 0, 0);
+  height: 100%;
+  width: 0;
+  transition: width 0.4s ease;
+}
+
+.qty-btn {
+  background-color: transparent;
+  border: 1px solid #ccc;
+  color: white;
+  width: 40px;
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1;
+  transition: all 0.3s ease;
+}
+.qty-btn:hover {
+  background-color: white;
+  color: black;
+  box-shadow: 0 0 10px white;
+}
+
+.btn-add-to-cart {
+  background-color: white;
+  color: black;
+  font-weight: bold;
+  transition: 0.3s ease-in-out;
+}
+.btn-add-to-cart:hover {
+  box-shadow: 0 0 12px white;
+  transform: scale(1.05);
+}
+
+.glow-on-hover:hover {
+  box-shadow: 0 0 10px #fff, 0 0 20px #aaa;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rating-outer {
+  height: 20px;
+  width: 100px;
+  background-color: transparent; /* remove background */
+  border: none; /* remove border */
+  position: relative;
+  overflow: hidden;
+}
+
+.rating-inner {
+  height: 100%;
+  background-color: rgb(0, 0, 0);
+  width: 0;
+  transition: width 0.4s ease;
+}
+
+/* Style for Add to Cart and Submit Review buttons */
+.btn-white {
+  background-color: #26BBFF !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff;
+  transition: all 0.3s ease;
+}
+
+.btn-white:hover {
+  background-color: #26BBFF;
+  color: #000000;
+}
